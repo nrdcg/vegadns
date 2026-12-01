@@ -6,7 +6,9 @@ formatters:
     - goimports
   settings:
     gofumpt:
-      extra-rules: true
+      extra:
+        clothe-returns: true
+        group-params: true
 
 linters:
   default: all
@@ -18,6 +20,8 @@ linters:
     - err113
     - exhaustive
     - exhaustruct
+    - exhaustruct_v5
+    - gomodguard
     - lll
     - mnd
     - noinlineerr
@@ -63,6 +67,9 @@ linters:
         text: "G120:"
         linters:
           - gosec
+      - path: (.*)_test\.go
+        linters:
+          - goconst
 
 issues:
   max-issues-per-linter: 0
